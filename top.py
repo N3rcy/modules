@@ -122,6 +122,7 @@ class Top(loader.Module):
                 warnings.filterwarnings("ignore")
                 plt.savefig(buf, format='png', bbox_inches='tight', dpi=100)
             buf.seek(0)
+            buf.name = "top.png"
 
             caption = f"{self.strings['topchat']} <b>{m.chat.title}:</b>\n"
             caption += "\n".join([f"{i+1}. {user} - {count}" for i, (user, count) in enumerate(zip(usernames, counts))])
@@ -174,6 +175,7 @@ class Top(loader.Module):
                 warnings.filterwarnings("ignore")
                 plt.savefig(buf, format='png', bbox_inches='tight', dpi=100)
             buf.seek(0)
+            buf.name = "top.png"
 
             caption = f"{self.strings['private_chat']} <b>{target.first_name}:</b>\n"
             caption += "\n".join([f'"{user}" - {count}' for user, count in zip(usernames, counts)])
